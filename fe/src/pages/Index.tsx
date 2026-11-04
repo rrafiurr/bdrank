@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Helmet } from "react-helmet-async";
+import { useTranslation } from "react-i18next";
 import { PageHead } from "@/components/PageHead";
 import { HomeHeader } from "@/components/home/HomeHeader";
 import { HomeHero } from "@/components/home/HomeHero";
@@ -32,6 +33,7 @@ const orgSchema = {
 const HEADER_SEARCH_AT = 60;
 
 const Index = () => {
+  const { t } = useTranslation();
   const narrow = useIsNarrow();
   const heroRef = useRef<HTMLDivElement>(null);
   const [scrolled, setScrolled] = useState(false);
@@ -88,12 +90,20 @@ const Index = () => {
       <HomeHeader scrolled={scrolled} onOpenSearch={() => openSearch()} />
 
       <main>
-        <HomeHero ref={heroRef} narrow={narrow} timelines={timelines.items} popular={popular} onOpenSearch={openSearch} />
+        <HomeHero ref={heroRef} narrow={narrow} popular={popular} onOpenSearch={openSearch} />
 
-        {/* Phones: the deck gets its own section under the hero. */}
-        {narrow && timelines.items.length > 0 && (
-          <section className="bd-rise px-4 pt-6" style={{ animationDelay: "0.4s" }}>
-            <ReviewDeck key={deckKey} items={timelines.items} narrow />
+        {/* Real timeline reviews, right under the hero's illustrated example. */}
+        {timelines.items.length > 0 && (
+          <section
+            className="bd-rise mx-auto w-full px-4 pt-6 sm:max-w-[580px] sm:px-6 sm:pt-12"
+            style={{ animationDelay: "0.4s" }}
+          >
+            {!narrow && (
+              <div className="mb-1 text-center font-label text-[11px] font-medium uppercase tracking-[0.08em] text-bd-badge">
+                {t("landing.deck.liveLabel")}
+              </div>
+            )}
+            <ReviewDeck key={deckKey} items={timelines.items} narrow={narrow} />
           </section>
         )}
 

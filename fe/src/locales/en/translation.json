@@ -617,11 +617,31 @@
       "title": "Don’t just read how it unboxed. See how it",
       "highlight": "holds up.",
       "sub": "Real Bangladeshi buyers review phones, ISPs, restaurants and shops — then come back after 3 months, 6 months, a year to update their rating.",
-      "subShort": "Real buyers review — then come back after 3 months, 6 months, a year to update their rating.",
       "popular": "Popular:",
       "statReviews": "reviews",
       "statTimelines": "timelines",
       "statMembers": "members"
+    },
+    "story": {
+      "label": "Example: Rakib rated a new phone 5 stars on the day he bought it. Six months later he came back unsure and lowered it to 3 because the battery had faded. A year later a software update fixed it, and he raised it back to 5.",
+      "name": "Rakib, Mirpur",
+      "product": "a phone",
+      "example": "Example",
+      "v0": {
+        "when": "Purchase day",
+        "act": "Posted a review",
+        "text": "New phone, and the camera is great!"
+      },
+      "v1": {
+        "when": "6 months later",
+        "act": "Came back to update",
+        "text": "The battery doesn’t last like it used to."
+      },
+      "v2": {
+        "when": "1 year later",
+        "act": "Updated again",
+        "text": "The software update fixed everything!"
+      }
     },
     "deck": {
       "liveLabel": "Live review timelines",
