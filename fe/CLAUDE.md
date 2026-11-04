@@ -15,8 +15,9 @@ npm run test:rules # Unit-test the pure rule modules (no framework, no deps)
 
 There is no component/browser test suite. `test:rules` runs the pure-logic tests
 that do exist straight through Node's TypeScript support — currently
-[src/lib/scrollTopRules.test.ts](src/lib/scrollTopRules.test.ts) and
-[src/lib/reviewDeck.test.ts](src/lib/reviewDeck.test.ts). Logic worth
+[src/lib/scrollTopRules.test.ts](src/lib/scrollTopRules.test.ts),
+[src/lib/reviewDeck.test.ts](src/lib/reviewDeck.test.ts) and
+[src/lib/heroStory.test.ts](src/lib/heroStory.test.ts). Logic worth
 testing belongs in a pure module in `src/lib/` with a sibling `*.test.ts`, which
 keeps it verifiable without a DOM; add it to that script's path list.
 
@@ -178,8 +179,13 @@ body because it is a one-tap commitment that primes the writing, and the title c
   rather than the shared `Header`/`Footer`, its own fonts (loaded by that page only)
   and a fixed light-only `bd-*` palette in `tailwind.config.ts`. Strings live under
   `landing.*`. One component serves both layouts: CSS `sm:` (640px) for styling, and
-  `useIsNarrow()` where the structure differs (deck placement, search sheet vs
-  dropdown, leaderboard size). The deck's autoplay rules are pure, in
-  [src/lib/reviewDeck.ts](src/lib/reviewDeck.ts).
+  `useIsNarrow()` where the structure differs (where the hero's story card sits,
+  search sheet vs dropdown, leaderboard size). The hero's right side (on phones,
+  the slot under the headline) is an illustrated, code-drawn example of a review
+  timeline, [HeroStory.tsx](src/components/home/HeroStory.tsx), labelled as an
+  example; the real-review deck sits in its own section under the hero at every
+  width. Both animations' rules are pure: the deck's in
+  [src/lib/reviewDeck.ts](src/lib/reviewDeck.ts), the story's choreography in
+  [src/lib/heroStory.ts](src/lib/heroStory.ts).
 - The production bundle is over 500 kB and Vite warns about it on every build. That
   warning is pre-existing, not a regression from your change.

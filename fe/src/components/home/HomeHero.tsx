@@ -2,23 +2,22 @@ import { forwardRef, useRef, useState } from "react";
 import { Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import type { ApiProduct } from "@/lib/api";
-import { ReviewDeck } from "./ReviewDeck";
+import { HeroStory } from "./HeroStory";
 import { SearchBox } from "./SearchBox";
-import { useLocale, useStats, type TimelineItem } from "./useHomeData";
+import { useLocale, useStats } from "./useHomeData";
 
 const rise = (delay: number) => ({ animationDelay: `${delay}s` });
 
 interface HomeHeroProps {
   narrow: boolean;
-  timelines: TimelineItem[];
   popular: ApiProduct[];
   /** Phones: open the search sheet, optionally prefilled. */
   onOpenSearch: (q?: string) => void;
 }
 
-/** The first screen: the timeline idea, search, and (wide screens) the review deck. */
+/** The first screen: the timeline idea, an illustrated example of it, and search. */
 export const HomeHero = forwardRef<HTMLDivElement, HomeHeroProps>(function HomeHero(
-  { narrow, timelines, popular, onOpenSearch },
+  { narrow, popular, onOpenSearch },
   ref,
 ) {
   const { t } = useTranslation();
@@ -74,13 +73,19 @@ export const HomeHero = forwardRef<HTMLDivElement, HomeHeroProps>(function HomeH
             </span>
           </h1>
 
-          <p
-            className="bd-rise mb-[18px] max-w-[560px] text-base leading-normal text-bd-ink2 [text-wrap:pretty] sm:mb-7 sm:text-[19px] sm:leading-[1.55]"
-            style={rise(0.2)}
-          >
-            <span className="sm:hidden">{t("landing.hero.subShort")}</span>
-            <span className="hidden sm:inline">{t("landing.hero.sub")}</span>
-          </p>
+          {/* Phones show the illustrated example where the paragraph would be. */}
+          {narrow ? (
+            <div className="bd-rise mb-[18px]" style={rise(0.2)}>
+              <HeroStory narrow />
+            </div>
+          ) : (
+            <p
+              className="bd-rise mb-7 max-w-[560px] text-[19px] leading-[1.55] text-bd-ink2 [text-wrap:pretty]"
+              style={rise(0.2)}
+            >
+              {t("landing.hero.sub")}
+            </p>
+          )}
 
           {narrow ? (
             <button
@@ -134,9 +139,9 @@ export const HomeHero = forwardRef<HTMLDivElement, HomeHeroProps>(function HomeH
           )}
         </div>
 
-        {!narrow && timelines.length > 0 && (
-          <div className="bd-rise min-w-0 max-w-[500px] flex-[1_1_400px]" style={rise(0.35)}>
-            <ReviewDeck key={timelines.map((x) => x.id).join()} items={timelines} narrow={false} />
+        {!narrow && (
+          <div className="bd-rise min-w-0 max-w-[540px] flex-[1_1_440px]" style={rise(0.35)}>
+            <HeroStory narrow={false} />
           </div>
         )}
       </div>
