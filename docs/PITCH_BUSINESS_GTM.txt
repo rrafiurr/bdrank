@@ -1,0 +1,20 @@
+BUSINESS MODEL
+Reading and writing reviews is always free. Businesses pay, the same freemium model Trustpilot uses to earn about $261M a year.
+1. Business subscriptions (main income):
+- Free: claim a listing, reply to reviews, one QR code.
+- Verified (Tk 1,000-1,500/month): verified badge, unlimited QR posters, a website widget, review alerts, basic analytics.
+- Business (Tk 3,000-5,000/month): multiple branches, unlimited widgets, full analytics.
+- Verified Seller page for Facebook shops (Tk 200-500/month): proof they're real for buyers.
+2. Featured listings: clearly marked "Sponsored" spots on the home and category pages. Ratings are never for sale.
+3. Brand campaigns: brands pay for real reviewers to try a product and review it honestly, with full disclosure.
+4. Later: affiliate "where to buy" links (Daraz, Star Tech) and market insight reports.
+Example: 100 paying shops at Tk 1,200/month is about Tk 1.4M a year.
+
+GO-TO-MARKET PLAN
+1. Start narrow (months 1-3): pick one category where people search hard for reviews, such as phones, internet providers or restaurants. Fill it with 150-300 strong reviews so the site looks alive.
+2. QR posters in shops: give QR posters free to 50-100 shops in busy Dhaka areas. Each poster collects reviews and advertises BdRanks.
+3. Google search: product pages are built to rank for "[product] review" and "[product] রিভিউ" searches, which bring free, ready-to-buy visitors.
+4. Facebook and short video: share timeline stories in Facebook groups and Reels, such as "This Tk 2,000 power bank after 6 months". Partner with tech YouTubers.
+5. Website widgets: every shop widget shows "Reviews by BdRanks", which brings free exposure.
+6. Keep reviewers coming back: points, levels, rewards and reminders like "6 months since your review. How is it holding up?"
+7. Start charging (months 8-12): offer paid plans to shops that already see traffic from BdRanks, then expand to Chattogram and Sylhet.

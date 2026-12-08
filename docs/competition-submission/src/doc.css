@@ -1,0 +1,84 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600&display=swap');
+
+@page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+
+:root {
+  --ink: #1b2340;
+  --navy: #1e2a5a;
+  --orange: #f29a10;
+  --orange-dark: #d97f06;
+  --muted: #5b6275;
+  --line: #e3dfd6;
+  --soft: #f7f4ee;
+  --green: #2e8b57;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'Inter', 'Noto Sans Bengali', system-ui, sans-serif;
+  color: var(--ink);
+  font-size: 10.5pt;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* Cover */
+.cover {
+  height: 255mm;
+  display: flex; flex-direction: column; justify-content: space-between;
+  page-break-after: always;
+}
+.cover .logo { height: 54px; }
+.cover .kicker { color: var(--orange-dark); font-weight: 700; letter-spacing: .12em; text-transform: uppercase; font-size: 10pt; margin-bottom: 10px; }
+.cover h1 { font-size: 34pt; line-height: 1.1; margin: 0 0 14px; color: var(--navy); font-weight: 800; letter-spacing: -.02em; }
+.cover .sub { font-size: 14pt; color: var(--muted); max-width: 150mm; }
+.cover .band { border-top: 4px solid var(--orange); padding-top: 14px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; font-size: 9.5pt; }
+.cover .band b { display: block; color: var(--navy); font-size: 10pt; }
+
+h2 {
+  font-size: 17pt; color: var(--navy); margin: 26px 0 10px; font-weight: 800; letter-spacing: -.01em;
+  border-bottom: 2px solid var(--orange); padding-bottom: 5px;
+  page-break-after: avoid;
+}
+h2 .num { color: var(--orange-dark); margin-right: 8px; }
+h3 { font-size: 12pt; color: var(--navy); margin: 18px 0 6px; page-break-after: avoid; }
+h4 { font-size: 10.5pt; margin: 12px 0 4px; color: var(--ink); page-break-after: avoid; }
+p { margin: 0 0 9px; }
+ul, ol { margin: 0 0 10px; padding-left: 20px; }
+li { margin-bottom: 4px; }
+a { color: var(--navy); }
+.muted { color: var(--muted); }
+.small { font-size: 9pt; }
+.newpage { page-break-before: always; }
+.avoid { page-break-inside: avoid; }
+
+table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 9.5pt; page-break-inside: avoid; }
+th { background: var(--navy); color: #fff; text-align: left; padding: 6px 8px; font-weight: 600; }
+td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+tr:nth-child(even) td { background: #fbfaf7; }
+td.r, th.r { text-align: right; white-space: nowrap; }
+tr.total td { font-weight: 700; background: var(--soft); border-top: 2px solid var(--navy); }
+
+.callout { background: var(--soft); border-left: 4px solid var(--orange); padding: 10px 14px; margin: 10px 0 14px; border-radius: 0 6px 6px 0; page-break-inside: avoid; }
+.callout.navy { border-left-color: var(--navy); }
+.callout.green { border-left-color: var(--green); }
+.callout b:first-child { color: var(--navy); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.card { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; page-break-inside: avoid; background: #fff; }
+.card h4 { margin-top: 0; color: var(--navy); }
+.stat { text-align: center; border: 1px solid var(--line); border-radius: 8px; padding: 10px 6px; }
+.stat .n { font-size: 20pt; font-weight: 800; color: var(--navy); line-height: 1.1; }
+.stat .l { font-size: 8.5pt; color: var(--muted); }
+
+figure { margin: 10px 0 14px; page-break-inside: avoid; }
+figure img { width: 100%; border: 1px solid var(--line); border-radius: 6px; display: block; }
+figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 4px; }
+
+.bar { height: 10px; background: var(--orange); border-radius: 3px; display: inline-block; vertical-align: middle; }
+.sources li { font-size: 8.5pt; word-break: break-all; }
+.sig { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.sig div { border-top: 1px solid var(--ink); padding-top: 4px; font-size: 9pt; }
+.toc li { margin-bottom: 2px; }

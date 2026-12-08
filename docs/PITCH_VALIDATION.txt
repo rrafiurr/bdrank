@@ -1,0 +1,22 @@
+WHAT IS ALREADY PROVEN
+The technology works. BdRanks is live at bdranks.com with timeline reviews, Bangla and English, rewards, QR review posters, website widgets for businesses and an admin system. Key rules are covered by automated tests. What we now need to prove is that people and businesses will use it.
+
+WHAT WE WILL VALIDATE
+We will test three key assumptions in a 3-month pilot in Dhaka:
+1. Shoppers want long-term reviews.
+- Test: interview 30 shoppers and run an online survey in Facebook shopping and tech groups.
+- Success: at least 60% say they would check BdRanks before buying.
+2. Reviewers will come back and update.
+- Test: seed one category with 150-300 reviews, then invite reviewers back after 1 and 3 months with reminders and reward points.
+- Success: at least 20% of reviewers add a timeline update.
+3. Businesses see value and will pay.
+- Test: give free QR posters and owner tools to 50-100 shops, restaurants and Facebook sellers, and visit or call them every two weeks.
+- Success: at least 30 shops actively collect reviews, and at least 10 sign letters of intent to pay for the Verified plan.
+
+HOW WE WILL MEASURE
+- Google Analytics: visitors, searches, and how many people start and finish a review.
+- The BdRanks database: reviews per week, timeline updates, returning reviewers, active shops.
+- The built-in feedback form and shop check-ins for problems and ideas.
+
+PROOF OF CONCEPT
+At the end of the pilot we will have real numbers to show: reviews collected through QR posters, timeline updates, shop feedback and signed letters of intent. If a target is missed, we will learn why from interviews and feedback, change the product or the category, and test again before scaling.

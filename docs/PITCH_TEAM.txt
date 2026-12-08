@@ -1,0 +1,19 @@
+TEAM CAPABILITY
+Rafiur Rabby, Founder & Lead Developer, has 13 years of experience in the software industry. Rafiur designed and built the whole BdRanks platform on his own: the website, a fast Go backend, the admin system, the rewards program, the business-owner tools, and full English and Bangla support.
+
+WHAT ONE PERSON HAS ALREADY PROVEN
+- A complete, live product: timeline reviews, rewards and leaderboard, QR review posters, website widgets for businesses, and an admin system to run it all.
+- Secure, tested software: automated tests, human moderation of every review, protection against fake reviews and abuse of rewards, and anonymous reviews kept private.
+- Built for Bangladesh: Bangla and English throughout, designed for mobile phones, and ready for Facebook shops that have no website.
+- 13 years of industry experience means the platform is built to grow, not just to demo.
+
+EXPERTS, LABS AND PARTNERS
+BdRanks has been built independently so far. It runs on proven technology: Google sign-in, Google Analytics, search-engine-friendly pages so reviews appear in Google results, and cloud hosting.
+Our next step is to build partnerships:
+- Local shops, restaurants and Facebook sellers in Dhaka as pilot partners for the QR poster and owner tools.
+- Business associations such as e-CAB and BASIS, to reach their member businesses.
+- Universities, for a student reviewer program and user research.
+- Mentors in marketing, sales and growth.
+
+WHAT WE NEED
+A co-founder or early team member for sales and business development, plus mentors and partners to help reach our first 1,000 verified shops. The technology is built; the next challenge is growth, and this program can help us get there.

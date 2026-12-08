@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>BdRanks — Pitch Deck</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&display=swap');
+@page { size: 338.67mm 190.5mm; margin: 0; }
+:root { --ink:#1b2340; --navy:#1e2a5a; --orange:#f29a10; --od:#d97f06; --muted:#5b6275; --line:#e3dfd6; --soft:#f5f1ea; }
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin:0; font-family:'Inter','Noto Sans Bengali',sans-serif; color:var(--ink); }
+.s { width:338.67mm; height:190.5mm; padding:16mm 20mm 14mm; position:relative; page-break-after:always; overflow:hidden; background:#fbf9f5; display:flex; flex-direction:column; }
+.s:last-child { page-break-after:auto; }
+.s .foot { position:absolute; left:20mm; right:20mm; bottom:7mm; display:flex; justify-content:space-between; font-size:9pt; color:var(--muted); }
+.s .foot img { height:16px; }
+.tag { color:var(--od); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:11pt; margin-bottom:6px; }
+h1 { font-size:34pt; line-height:1.08; margin:0 0 10px; color:var(--navy); letter-spacing:-.02em; font-weight:800; }
+h1 em { font-style:normal; color:var(--orange); }
+h2 { font-size:28pt; margin:0 0 14px; color:var(--navy); letter-spacing:-.02em; font-weight:800; line-height:1.1; }
+p, li { font-size:14pt; line-height:1.45; }
+ul { padding-left:22px; margin:0; } li { margin-bottom:7px; }
+.cols { display:grid; grid-template-columns:1fr 1fr; gap:14mm; flex:1; align-items:start; }
+.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:8mm; }
+.cols4 { display:grid; grid-template-columns:repeat(4,1fr); gap:6mm; }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.card h3 { margin:0 0 6px; font-size:15pt; color:var(--navy); }
+.card p { font-size:12pt; margin:0; color:var(--muted); }
+.big { font-size:30pt; font-weight:800; color:var(--navy); line-height:1; }
+.big.o { color:var(--od); }
+.lbl { font-size:11pt; color:var(--muted); margin-top:4px; }
+.shot { width:100%; border-radius:10px; border:1px solid var(--line); box-shadow:0 6px 24px rgba(30,42,90,.12); display:block; }
+table { width:100%; border-collapse:collapse; font-size:12.5pt; }
+th { background:var(--navy); color:#fff; text-align:left; padding:7px 10px; }
+td { padding:7px 10px; border-bottom:1px solid var(--line); background:#fff; }
+td.r, th.r { text-align:right; }
+tr.t td { font-weight:800; background:var(--soft); }
+.dark { background:var(--navy); color:#fff; }
+.dark h1, .dark h2 { color:#fff; } .dark .foot { color:#c9cde0; }
+.tl { display:flex; align-items:center; gap:10px; margin:14px 0; }
+.tl .b { background:#fff; border:2px solid var(--orange); border-radius:10px; padding:10px 14px; text-align:center; min-width:120px; }
+.tl .b .st { color:var(--orange); font-size:16pt; letter-spacing:2px; }
+.tl .b .w { font-size:11pt; color:var(--muted); }
+.tl .arrow { font-size:20pt; color:var(--muted); }
+.note { font-size:10.5pt; color:var(--muted); }
+.check li { list-style:none; margin-left:-22px; }
+.check li::before { content:"✓ "; color:var(--od); font-weight:800; }
+</style></head><body>
+
+<!-- 1 Title -->
+<section class="s" style="justify-content:center">
+  <img src="../assets/logo.png" style="height:60px;align-self:flex-start;margin-bottom:12mm">
+  <div class="tag">Rank. Trust. Choose better.</div>
+  <h1 style="font-size:44pt">Don't just read how it unboxed.<br>See how it <em>holds up.</em></h1>
+  <p style="font-size:17pt;color:var(--muted);max-width:230mm">BdRanks is Bangladesh's bilingual review platform where reviews have a timeline: real buyers come back after 3 months, 6 months and a year to update their rating.</p>
+  <p style="font-size:13pt;margin-top:10mm"><b>Mir Muhammad Rafiur Rabby</b>, Founder · bdranks.com · rafiurrabby@gmail.com · +880 1813082175</p>
+</section>
+
+<!-- 2 Problem -->
+<section class="s">
+  <div class="tag">The problem</div>
+  <h2>Bangladeshi shoppers can't tell who to trust</h2>
+  <div class="cols3" style="margin:6mm 0 8mm">
+    <div class="card"><div class="big o">58,000+</div><div class="lbl">complaints filed against e-commerce businesses with DNCRP</div></div>
+    <div class="card"><div class="big o">11.48%</div><div class="lbl">of online shoppers report being deceived, up from 7.44%</div></div>
+    <div class="card"><div class="big o">300,000+</div><div class="lbl">Facebook shops with no website and no way to prove they are honest</div></div>
+  </div>
+  <ul>
+    <li>Reviews are written on <b>day one</b>. Nobody tells you if the phone battery still lasts after a year.</li>
+    <li>Opinions are <b>scattered</b> in Facebook comments, lost in the feed and <b>easy to fake</b>.</li>
+    <li><b>Honest small sellers</b> have no simple way to prove they are trustworthy, so they are grouped with scammers.</li>
+  </ul>
+  <div class="foot"><span class="note">Sources: Dhaka Tribune, The Financial Express, DHL Bangladesh</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 3 Solution -->
+<section class="s">
+  <div class="tag">The solution</div>
+  <h2>Reviews with a timeline</h2>
+  <div class="cols">
+    <div>
+      <p>A reviewer posts on purchase day, then comes back to update the rating with new photos and notes. Buyers see the whole story at a glance.</p>
+      <div class="tl">
+        <div class="b"><div class="st">★★★★★</div><div class="w">Purchase day</div></div><div class="arrow">→</div>
+        <div class="b"><div class="st">★★★★☆</div><div class="w">6 months</div></div><div class="arrow">→</div>
+        <div class="b"><div class="st">★★★★☆</div><div class="w">1 year</div></div>
+      </div>
+      <ul class="check">
+        <li><b>Hard to fake:</b> paid reviewers don't come back; real customers do</li>
+        <li><b>Checked by people</b> before anything is published</li>
+        <li><b>Bangla + English</b>, mobile-first, Facebook-shop ready</li>
+        <li><b>Rewards</b> that bring reviewers back</li>
+      </ul>
+    </div>
+    <div><img class="shot" src="../assets/home-mobile.png" style="width:62%;margin:0 auto"></div>
+  </div>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 4 Product -->
+<section class="s">
+  <div class="tag">Prototype / MVP</div>
+  <h2>Already built and live at bdranks.com</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <img class="shot" src="../assets/home.png" style="height:118mm;object-fit:cover;object-position:top">
+    <div>
+      <ul class="check">
+        <li>Timeline reviews with photos and video</li>
+        <li>Guided review writing with draft autosave</li>
+        <li>Anonymous reviews that stay private</li>
+        <li>Points, levels, rewards store, campaigns, leaderboard</li>
+        <li>Verified business-owner portal and official replies</li>
+        <li>Printable QR review poster (Bangla / English)</li>
+        <li>Website widgets with live ratings</li>
+        <li>Admin system with human moderation</li>
+        <li>Built-in user feedback with in-app replies</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Screenshot of the live home page, December 2026</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 5 Technology -->
+<section class="s">
+  <div class="tag">Technology</div>
+  <h2>Modern, secure and cheap to run</h2>
+  <div class="cols4" style="margin-bottom:8mm">
+    <div class="card"><h3>Go API</h3><p>Fast, secure backend with session auth and server-verified Google sign-in</p></div>
+    <div class="card"><h3>React + TypeScript</h3><p>Mobile-first website and a separate admin system</p></div>
+    <div class="card"><h3>MySQL + Redis</h3><p>Reliable data, caching and rate limits against abuse</p></div>
+    <div class="card"><h3>Search-ready</h3><p>Structured rating data so reviews can show in Google results</p></div>
+  </div>
+  <div class="cols3">
+    <div class="card"><div class="big">92</div><div class="lbl">automated tests in 21 files: rewards, anonymity, timelines, forms, uploads</div></div>
+    <div class="card"><div class="big">243</div><div class="lbl">code changes released since June 2026 with automatic deployment</div></div>
+    <div class="card"><div class="big">BDT 2,000</div><div class="lbl">monthly running cost for servers, domain and email</div></div>
+  </div>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 6 Traction -->
+<section class="s">
+  <div class="tag">Where we are today</div>
+  <h2>Technology proven. Market proof is next.</h2>
+  <div class="cols4" style="margin:4mm 0 8mm">
+    <div class="card"><div class="big">23</div><div class="lbl">reviews published (21 imported from Google with credit)</div></div>
+    <div class="card"><div class="big">15</div><div class="lbl">members in soft launch, no marketing yet</div></div>
+    <div class="card"><div class="big">9</div><div class="lbl">products and businesses listed</div></div>
+    <div class="card"><div class="big">2</div><div class="lbl">verified business-owner accounts</div></div>
+  </div>
+  <p>The product was built part-time in six months by one experienced developer. The grant funds a <b>3-month pilot with 50–100 Dhaka shops</b> to produce the first real evidence:</p>
+  <ul>
+    <li>60% of interviewed shoppers say they would check BdRanks before buying</li>
+    <li>20% of reviewers come back to add a timeline update</li>
+    <li>30 shops actively collecting reviews; 10 signed letters of intent to pay</li>
+  </ul>
+  <div class="foot"><span>Live database figures, 8 December 2026</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 7 Market -->
+<section class="s">
+  <div class="tag">Market</div>
+  <h2>A large, fast-growing market with a trust gap</h2>
+  <div class="cols4" style="margin:4mm 0 8mm">
+    <div class="card"><div class="big o">$4B+</div><div class="lbl">Bangladesh B2C e-commerce, 2026</div></div>
+    <div class="card"><div class="big o">~22%</div><div class="lbl">yearly growth</div></div>
+    <div class="card"><div class="big o">60M+</div><div class="lbl">online shoppers; 80%+ smartphone use</div></div>
+    <div class="card"><div class="big o">97%</div><div class="lbl">of consumers use reviews when buying (BrightLocal 2026)</div></div>
+  </div>
+  <table>
+    <tr><th>Customer</th><th>Who</th><th>What they get</th></tr>
+    <tr><td><b>Shoppers</b> (free)</td><td>Young, urban, mobile-first buyers</td><td>Honest long-term reviews before they spend</td></tr>
+    <tr><td><b>Local businesses</b> (paying)</td><td>Restaurants, phone shops, resorts, services</td><td>Verified badge, QR poster, widgets, replies</td></tr>
+    <tr><td><b>Facebook sellers</b> (paying)</td><td>300,000+ shops without websites</td><td>Verified seller page that proves they are real</td></tr>
+    <tr><td><b>Brands</b> (paying)</td><td>Phone, electronics and FMCG brands</td><td>Disclosed review campaigns, featured listings</td></tr>
+  </table>
+  <div class="foot"><span class="note">Sources: Payments CMI, TBS News, DHL, BrightLocal</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 8 Competition -->
+<section class="s">
+  <div class="tag">Competitive advantage</div>
+  <h2>Why BdRanks wins</h2>
+  <table style="margin-bottom:6mm">
+    <tr><th></th><th>Timeline reviews</th><th>Bangla-first</th><th>Facebook shops</th><th>Verified owners</th><th>Human moderation</th></tr>
+    <tr><td><b>BdRanks</b></td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
+    <tr><td>Facebook groups</td><td>—</td><td>✓</td><td>Partly</td><td>—</td><td>Varies</td></tr>
+    <tr><td>Google reviews</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>Automated</td></tr>
+    <tr><td>Trustpilot</td><td>—</td><td>—</td><td>—</td><td>✓</td><td>Automated</td></tr>
+    <tr><td>Marketplace ratings</td><td>—</td><td>Partly</td><td>—</td><td>Own sellers only</td><td>Varies</td></tr>
+  </table>
+  <ul>
+    <li><b>Content no budget can fake:</b> months of real-use history</li>
+    <li><b>Growth loops built in:</b> every QR poster and widget brings new reviews and visitors</li>
+  </ul>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 9 Business model -->
+<section class="s">
+  <div class="tag">Business model</div>
+  <h2>Free for shoppers. Businesses pay.</h2>
+  <div class="cols4" style="margin-bottom:8mm">
+    <div class="card"><h3>Free</h3><div class="big" style="font-size:22pt">BDT 0</div><p style="margin-top:6px">Claim listing, reply to reviews, one QR code</p></div>
+    <div class="card"><h3>Verified Seller</h3><div class="big" style="font-size:22pt">200–500</div><p style="margin-top:6px">BDT/month · Facebook shops: verified page, review link and QR</p></div>
+    <div class="card" style="border:2px solid var(--orange)"><h3>Verified</h3><div class="big" style="font-size:22pt">1,000–1,500</div><p style="margin-top:6px">BDT/month · badge, unlimited QR, widget, alerts, analytics</p></div>
+    <div class="card"><h3>Business</h3><div class="big" style="font-size:22pt">3,000–5,000</div><p style="margin-top:6px">BDT/month · branches, unlimited widgets, full analytics</p></div>
+  </div>
+  <p><b>Plus:</b> featured "Sponsored" listings · brand review campaigns · affiliate links (Daraz, Star Tech) · insight reports.<br><b>Never for sale:</b> ratings or review removal.</p>
+  <p class="note">Same freemium model as Trustpilot (about US$261M revenue in 2025), priced for Bangladesh.</p>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 10 GTM -->
+<section class="s">
+  <div class="tag">Go-to-market</div>
+  <h2>Start narrow, win Dhaka, then expand</h2>
+  <div class="cols3" style="margin-bottom:8mm">
+    <div class="card"><h3>Months 1–3 · Pilot</h3><p>Register company · 30 interviews + survey · pick one category · 150–300 seed reviews · free QR posters for 50–100 shops</p></div>
+    <div class="card"><h3>Months 4–7 · Grow</h3><p>Two part-time hires · Facebook groups and short videos · rewards campaigns · reminders for timeline updates · second category</p></div>
+    <div class="card"><h3>Months 8–12 · Earn</h3><p>Paid Verified plan · Facebook seller pages · first featured listings · prepare Chattogram and Sylhet</p></div>
+  </div>
+  <p><b>Channels:</b> QR posters in shops · Google search for "[product] review / রিভিউ" · Facebook groups and Reels · tech YouTubers · "Reviews by BdRanks" widgets</p>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 11 Financial forecast -->
+<section class="s">
+  <div class="tag">Revenue plan and financial forecast</div>
+  <h2>Break-even in year 3</h2>
+  <div class="cols" style="grid-template-columns:1.2fr 1fr">
+    <table>
+      <tr><th>BDT</th><th class="r">Year 1</th><th class="r">Year 2</th><th class="r">Year 3</th></tr>
+      <tr><td>Business plans</td><td class="r">90,000</td><td class="r">1,248,000</td><td class="r">5,040,000</td></tr>
+      <tr><td>Facebook seller pages</td><td class="r">0</td><td class="r">540,000</td><td class="r">2,880,000</td></tr>
+      <tr><td>Featured listings</td><td class="r">18,000</td><td class="r">240,000</td><td class="r">1,200,000</td></tr>
+      <tr><td>Brand campaigns + affiliate</td><td class="r">0</td><td class="r">150,000</td><td class="r">900,000</td></tr>
+      <tr class="t"><td>Revenue</td><td class="r">108,000</td><td class="r">2,178,000</td><td class="r">10,020,000</td></tr>
+      <tr><td>Costs</td><td class="r">300,000</td><td class="r">2,600,000</td><td class="r">6,500,000</td></tr>
+      <tr class="t"><td>Profit / (loss)</td><td class="r">(192,000)</td><td class="r">(422,000)</td><td class="r">3,520,000</td></tr>
+    </table>
+    <div>
+      <div class="card" style="margin-bottom:5mm"><div class="big">25 → 1,550</div><div class="lbl">paying businesses, end of year 1 → end of year 3</div></div>
+      <div class="card"><div class="big">1 → 6</div><div class="lbl">team size, year 1 → year 3</div></div>
+      <p class="note" style="margin-top:5mm">Estimates; will be updated with pilot data. Year 1 costs are covered by the grant.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Details in the Financial Plan &amp; Budget</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 12 Use of grant -->
+<section class="s">
+  <div class="tag">Use of the grant</div>
+  <h2>BDT 300,000 for 12 months, all for growth</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr">
+    <table>
+      <tr><th>Budget head</th><th class="r">BDT</th><th class="r">%</th></tr>
+      <tr><td>Part-time field sales associate</td><td class="r">63,000</td><td class="r">21</td></tr>
+      <tr><td>Digital marketing</td><td class="r">50,000</td><td class="r">17</td></tr>
+      <tr><td>Part-time content and social media</td><td class="r">45,000</td><td class="r">15</td></tr>
+      <tr><td>Reviewer rewards and campaigns</td><td class="r">40,000</td><td class="r">13</td></tr>
+      <tr><td>QR posters and printing</td><td class="r">30,000</td><td class="r">10</td></tr>
+      <tr><td>Servers, domain, email</td><td class="r">24,000</td><td class="r">8</td></tr>
+      <tr><td>Research and field travel</td><td class="r">18,000</td><td class="r">6</td></tr>
+      <tr><td>Company registration and legal</td><td class="r">15,000</td><td class="r">5</td></tr>
+      <tr><td>Email / SMS reminders</td><td class="r">10,000</td><td class="r">3</td></tr>
+      <tr><td>Contingency</td><td class="r">5,000</td><td class="r">2</td></tr>
+      <tr class="t"><td>Total</td><td class="r">300,000</td><td class="r">100</td></tr>
+    </table>
+    <div>
+      <div class="card" style="margin-bottom:5mm"><h3>No salary for the founder</h3><p>Every taka goes into getting shops, reviewers and proof.</p></div>
+      <div class="card"><h3>By month 12</h3><p>25 paying businesses · 1,000 members · 1,500 reviews · registered company · ready for seed round</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 13 Team -->
+<section class="s">
+  <div class="tag">Team</div>
+  <h2>An experienced builder who has already shipped it</h2>
+  <div class="cols" style="grid-template-columns:1.4fr 1fr">
+    <div>
+      <p style="font-size:17pt;margin-bottom:4px"><b>Mir Muhammad Rafiur Rabby</b> — Founder &amp; Lead Developer</p>
+      <ul>
+        <li>13 years in software (since 2013); BSc in Computer Science &amp; Software Engineering, AIUB</li>
+        <li>Senior engineer on Grameenphone's MyGP app (via Mir Info System)</li>
+        <li>Led teams at Reformed Tech, Creative Soft Technology and Poriborton.com</li>
+        <li>National consultant, UNDP Bangladesh; built national platforms: Teachers' Portal, a2i dashboard, BSC job portal</li>
+        <li>Designed and built every part of BdRanks</li>
+      </ul>
+    </div>
+    <div>
+      <div class="card" style="margin-bottom:5mm"><h3>Commitment</h3><p>Part-time today (~20 hrs/week) · full-time with the grant</p></div>
+      <div class="card"><h3>Hiring with the grant</h3><p>Part-time field sales associate · part-time content &amp; social media assistant</p></div>
+    </div>
+  </div>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 14 Impact + Future investment -->
+<section class="s">
+  <div class="tag">Impact and future investment</div>
+  <h2>Safer shopping, fairer chances for honest sellers</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li>Shoppers lose less money to scams and products that fail</li>
+        <li>Honest small sellers build a public reputation without big ad budgets</li>
+        <li>Bad sellers are exposed by months of real-use history</li>
+        <li>More trust in a $4B e-commerce market</li>
+        <li>A searchable Bangla record of how products last</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Future investment plan</h3>
+      <p style="font-size:12.5pt;color:var(--ink)"><b>Month 12–15:</b> raise a seed round of about <b>BDT 50 lakh</b> from local angels and early-stage funds, backed by pilot data.<br><br><b>Use:</b> expand to Chattogram and Sylhet, grow the team to six, build review invitations, verified-purchase badges and analytics.<br><br><b>Year 3:</b> break even.</p>
+    </div>
+  </div>
+  <div class="foot"><span>bdranks.com</span><img src="../assets/logo.png"></div>
+</section>
+
+<!-- 15 Close -->
+<section class="s dark" style="justify-content:center;align-items:flex-start">
+  <div class="tag" style="color:var(--orange)">Thank you</div>
+  <h1 style="font-size:40pt">Help Bangladesh choose better.</h1>
+  <p style="font-size:17pt;color:#dfe2ee;max-width:240mm">We are asking for <b style="color:#fff">BDT 300,000</b> to run a 12-month pilot that proves BdRanks with real shoppers, reviewers and businesses in Dhaka.</p>
+  <p style="font-size:14pt;margin-top:10mm;color:#fff"><b>Mir Muhammad Rafiur Rabby</b><br>bdranks.com · rafiurrabby@gmail.com · +880 1813082175<br>linkedin.com/in/rafiur-rabby · github.com/rrafiurr</p>
+</section>
+
+</body></html>

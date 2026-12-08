@@ -99,7 +99,23 @@
       "Bash(node seo-check.mjs)",
       "Bash(node save-check.mjs)",
       "Bash(git commit -q -m 'Add product logo & banner design spec *)",
-      "Bash(find / -name \"go\" -type f -path \"*bin*\")"
+      "Bash(find / -name \"go\" -type f -path \"*bin*\")",
+      "Bash(cd /home/rafiur/Desktop/projects/final-review *)",
+      "Bash(go version *)",
+      "Read(//home/rafiur/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/scripts/**)",
+      "Bash(cd /home/rafiur/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/scripts/ *)",
+      "Bash(cd /home/rafiur/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/ *)",
+      "Read(//home/rafiur/.claude/plugins/cache/claude-plugins-official/superpowers/6.1.1/skills/subagent-driven-development/**)",
+      "Bash(xxd)",
+      "Bash(git -C /home/rafiur/Desktop/projects/final-review log --oneline -3)",
+      "Bash(git commit -m ' *)",
+      "Bash(xargs ls -la)",
+      "Bash(gofmt -l internal/rewards/repo.go)",
+      "Bash(find / -maxdepth 4 -iname \"go\" -type f)",
+      "Bash(docker run *)"
+    ],
+    "additionalDirectories": [
+      "/home/rafiur/Desktop/projects/final-review/cms/src/lib"
     ]
   }
 }

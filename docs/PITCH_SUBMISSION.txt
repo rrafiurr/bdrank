@@ -1,0 +1,24 @@
+BUILD
+BdRanks is already live. We build in short cycles: build a feature, test it, release it, then watch how people use it. Next 12 months:
+1. Pilot (months 1-3): 50-100 shops in one area of Dhaka put our QR poster at the counter. We follow every review that comes in.
+2. Grow (months 4-6): fix what the pilot showed us, expand across Dhaka, start rewards campaigns.
+3. Scale (months 7-12): launch paid business plans, expand to Chattogram and Sylhet.
+
+TEST
+- Automated tests check key rules on every change: rewards and their limits, the leaderboard, reviewer anonymity, timeline ratings and review forms.
+- Before each release we test by hand on budget Android phones, in English and Bangla, on slow mobile internet.
+- A person checks every review before it goes live, catching fake reviews early.
+
+COLLECTING FEEDBACK
+- A feedback form on every page: users pick Bug, Idea, Complaint, Praise or Other, and we record which page it came from.
+- Our team replies inside the app, and users see the reply on their profile, so they know they were heard.
+- Google Analytics shows where people leave, such as review forms started but never sent.
+- We call or visit pilot shops every two weeks and interview 5-10 reviewers a month, in Bangla.
+
+FIXING PROBLEMS
+1. Every week we rank feedback by how many people it affects and how serious it is.
+2. Anything broken, a security issue, or a problem that stops someone from reviewing is fixed within 48 hours. Smaller issues go into the weekly release.
+3. We mark it Resolved and reply to the person who reported it.
+4. We check the result: more reviews finished, more reviewers returning, more shops joining.
+
+We track reviews per week, timeline updates, returning reviewers, active shops, and time to fix.

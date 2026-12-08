@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="design_doc_mode" content="canvas">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hind+Siliguri:wght@400;500;600&family=JetBrains+Mono:wght@500&family=Poppins:ital,wght@0,600;0,900;1,800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#e9e6e0;font-family:'Hind Siliguri',system-ui,sans-serif;color:#14213d;-webkit-font-smoothing:antialiased}
+a{color:#14213d;text-decoration:none}a:hover{color:#b86e00}
+*{box-sizing:border-box}
+.ns::-webkit-scrollbar{display:none}
+input::placeholder{color:#958c82}
+@keyframes bdrise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes bdline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes bdbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+
+<div style="min-height:100vh;display:flex;justify-content:center;align-items:flex-start;gap:48px;padding:40px 24px;flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:12px;align-items:center">
+<div style="font:600 12px 'JetBrains Mono',monospace;color:#6b645c">Mobile home · 390 × 844 · scroll inside the phone</div>
+<div style="position:relative;width:390px;height:844px;border-radius:48px;background:#faf8f5;border:10px solid #14213d;overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,33,61,.45)">
+
+  <!-- status bar -->
+  <div style="position:absolute;top:0;left:0;right:0;height:44px;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:0 26px;font:600 14px system-ui,sans-serif;background:#faf8f5">
+    <span>9:41</span><span style="width:110px;height:28px;border-radius:20px;background:#14213d;position:absolute;left:50%;top:6px;transform:translateX(-50%)"></span><span style="display:flex;gap:5px;align-items:center"><span style="width:16px;height:9px;border-radius:2px;background:#14213d"></span><span style="width:22px;height:11px;border-radius:3px;border:1.5px solid #14213d"></span></span>
+  </div>
+
+  <!-- scroll area -->
+  <div ref="{{ scrollRef }}" onScroll="{{ onScroll }}" class="ns" style="position:absolute;top:44px;left:0;right:0;bottom:0;overflow-y:auto;scrollbar-width:none;padding-bottom:96px">
+
+    <!-- top bar -->
+    <div style="position:sticky;top:0;z-index:10;background:rgba(250,248,245,.94);backdrop-filter:blur(10px);border-bottom:1px solid {{ barLine }};padding:10px 16px;display:flex;align-items:center;gap:10px">
+      <span style="display:flex;align-items:center;gap:8px;flex:none">
+        <span style="position:relative;display:flex;align-items:baseline;transform:skewX(-8deg)"><span style="font:900 30px/0.8 Poppins,sans-serif;color:#1e3263;letter-spacing:-.04em">B</span><span style="font:900 30px/0.8 Poppins,sans-serif;color:#ffa514;margin-left:-2px">d</span><span style="position:absolute;left:4px;top:8px;color:#fff;font-size:9px;line-height:1">★</span></span>
+        <sc-if value="{{ showWordmark }}" hint-placeholder-val="{{ true }}"><span style="font:800 italic 19px/1 Poppins,sans-serif;letter-spacing:-.03em"><span style="color:#1e3263">Bd</span><span style="color:#ffa514">Ranks</span></span></sc-if>
+      </span>
+      <sc-if value="{{ showMiniSearch }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ openSearch }}" style="flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e3ddd4;border-radius:999px;padding:8px 12px;font:14px 'Hind Siliguri',sans-serif;color:#958c82;cursor:pointer;text-align:left"><span style="width:11px;height:11px;border:2px solid #958c82;border-radius:50%;flex:none"></span>Search</button>
+      </sc-if>
+      <div style="display:flex;align-items:center;gap:8px;margin-left:auto;flex:none">
+        <div style="display:flex;background:#efe9e1;border-radius:999px;padding:2px;font-size:12px;font-weight:600">
+          <button onClick="{{ setEn }}" style="border:0;border-radius:999px;padding:4px 9px;cursor:pointer;font:inherit;background:{{ enBg }};color:#14213d">EN</button>
+          <button onClick="{{ setBn }}" style="border:0;border-radius:999px;padding:4px 9px;cursor:pointer;font:inherit;background:{{ bnBg }};color:#14213d">বাং</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- hero -->
+    <section style="background:#f4efe8;padding:24px 16px 26px;border-bottom:1px solid #ebe5dd">
+      <sc-if value="{{ isEn }}" hint-placeholder-val="{{ true }}">
+        <h1 style="font:700 36px/1.05 'Bricolage Grotesque',sans-serif;letter-spacing:-.03em;margin:0 0 12px;text-wrap:balance;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.05s both;">Don’t just read how it unboxed. See how it <span style="color:#f29600;position:relative;display:inline-block">holds up.<span style="position:absolute;left:0;right:6%;bottom:1px;height:6px;border-radius:3px;background:#ffa514;opacity:.28;transform-origin:left;animation:bdline .9s cubic-bezier(.2,.7,.2,1) .7s both"></span></span></h1>
+        <p style="font-size:16px;line-height:1.5;color:#5a534c;margin:0 0 18px;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.15s both;">Real buyers review — then come back after 3 months, 6 months, a year to update their rating.</p>
+      </sc-if>
+      <sc-if value="{{ isBn }}" hint-placeholder-val="{{ false }}">
+        <h1 style="font:700 32px/1.2 'Hind Siliguri',sans-serif;margin:0 0 12px;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.05s both;">শুধু প্রথম দিনের রিভিউ নয়। দেখুন সময়ের সাথে <span style="color:#f29600">কেমন টিকে আছে।</span></h1>
+        <p style="font-size:16px;line-height:1.6;color:#5a534c;margin:0 0 18px;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.15s both;">আসল ক্রেতারা রিভিউ দেন — তারপর ৩ মাস, ৬ মাস, ১ বছর পরে ফিরে এসে আপডেট করেন।</p>
+      </sc-if>
+      <button onClick="{{ openSearch }}" style="width:100%;display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid #e3ddd4;border-radius:14px;padding:15px 16px;font:16px 'Hind Siliguri',sans-serif;color:#958c82;cursor:pointer;text-align:left;box-shadow:0 10px 24px -14px rgba(60,40,20,.25);animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.25s both;">
+        <span style="width:14px;height:14px;border:2.5px solid #6b645c;border-radius:50%;flex:none"></span>{{ searchPh }}
+      </button>
+      <div class="ns" style="display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:14px -16px 0;padding:0 16px;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.35s both;">
+        <sc-for list="{{ popular }}" as="p" hint-placeholder-count="5">
+          <button onClick="{{ p.pick }}" style="flex:none;border:1px solid #e3ddd4;background:#fff;border-radius:999px;padding:7px 14px;font:500 14px 'Hind Siliguri',sans-serif;color:#3d3731;cursor:pointer">{{ p.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-top:20px;font-size:13px;color:#5a534c;text-align:center;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.45s both;">
+        <span><b style="display:block;color:#14213d;font-size:17px">132K</b>reviews</span>
+        <span><b style="display:block;color:#14213d;font-size:17px">18.9K</b>timelines</span>
+        <span><b style="display:block;color:#14213d;font-size:17px">61K</b>members</span>
+      </div>
+    </section>
+
+    <!-- timeline demo -->
+    <section style="padding:24px 16px 0;animation:bdrise .8s cubic-bezier(.2,.7,.2,1) 0.4s both;">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px">
+        <div style="font:500 11px 'JetBrains Mono',monospace;color:#2a4785;text-transform:uppercase;letter-spacing:.08em">Live review timelines</div>
+        <span style="font:500 11px 'JetBrains Mono',monospace;color:#958c82">{{ demoCount }}</span>
+      </div>
+      <div onTouchStart="{{ pauseDemo }}" style="display:grid;padding:14px 14px 0 0">
+        <sc-for list="{{ demoCards }}" as="c" hint-placeholder-count="3">
+          <div style="grid-area:1/1;background:#fff;border:1px solid #e6e0d7;border-radius:18px;padding:16px;box-shadow:0 20px 40px -24px rgba(20,33,61,.35);transform:{{ c.transform }};opacity:{{ c.opacity }};z-index:{{ c.z }};pointer-events:{{ c.pe }};transition:transform .7s cubic-bezier(.2,.7,.2,1), opacity .7s;transform-origin:center bottom">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+              <span style="width:42px;height:42px;border-radius:10px;background:repeating-linear-gradient(135deg,#efe9e1 0 5px,#f7f3ee 5px 10px);flex:none"></span>
+              <div style="flex:1;min-width:0"><div style="font-weight:600;font-size:15px">{{ c.product }}</div><div style="font-size:12px;color:#6b645c">{{ c.author }} · <b style="color:#2a4785">{{ c.level }}</b> · came back {{ c.updates }}×</div></div>
+            </div>
+            <div style="display:flex;gap:6px;margin-bottom:10px">
+              <sc-for list="{{ c.steps }}" as="d" hint-placeholder-count="3">
+                <button onClick="{{ d.pick }}" style="flex:1;position:relative;overflow:hidden;border:1.5px solid {{ d.border }};background:{{ d.bg }};opacity:{{ d.op }};transition:all .4s;border-radius:10px;padding:7px 4px;cursor:pointer;font:inherit;color:#14213d;display:flex;flex-direction:column;align-items:center;gap:1px;min-height:44px">
+                  <b style="font-size:15px"><span style="color:#ffa514">★</span>{{ d.r }}</b>
+                  <span style="font:500 10px 'JetBrains Mono',monospace;color:#6b645c">{{ d.short }}</span>
+                  <sc-if value="{{ d.showBar }}" hint-placeholder-val="{{ false }}"><span style="position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffa514;transform-origin:left;animation:bdbar 2.8s linear both"></span></sc-if>
+                </button>
+              </sc-for>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#3d3731;min-height:42px">“{{ c.text }}”</p>
+          </div>
+        </sc-for>
+      </div>
+      <div class="ns" style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:12px">
+        <sc-for list="{{ demoTabs }}" as="t" hint-placeholder-count="3">
+          <button onClick="{{ t.pick }}" style="flex:none;border:1px solid {{ t.border }};background:{{ t.bg }};color:{{ t.fg }};border-radius:999px;padding:6px 12px;font:500 13px 'Hind Siliguri',sans-serif;cursor:pointer;transition:all .3s">{{ t.label }}</button>
+        </sc-for>
+      </div>
+      <div style="margin-top:10px;font-size:12px;color:#6b645c">Fake reviewers don’t come back a year later. Real buyers do.</div>
+    </section>
+
+    <!-- categories -->
+    <section style="padding:28px 16px 0">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px"><h2 style="font:700 22px 'Bricolage Grotesque',sans-serif;margin:0">Browse categories</h2><a href="#" style="font-size:14px;font-weight:600">All</a></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+        <sc-for list="{{ categories }}" as="c" hint-placeholder-count="4">
+          <a href="#" style="background:#fff;border:1px solid #ebe5dd;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px">
+            <span style="display:flex;gap:4px"><sc-for list="{{ c.thumbs }}" as="t" hint-placeholder-count="3"><span style="flex:1;aspect-ratio:1;border-radius:7px;background:repeating-linear-gradient(135deg,#efe9e1 0 4px,#f7f3ee 4px 8px)"></span></sc-for></span>
+            <span><span style="display:block;font:600 15px/1.2 'Bricolage Grotesque',sans-serif">{{ c.name }}</span><span style="font:500 11px 'JetBrains Mono',monospace;color:#6b645c">{{ c.count }} reviews</span></span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- how it holds up -->
+    <section style="padding:28px 0 0">
+      <div style="padding:0 16px;margin-bottom:12px">
+        <div style="font:500 11px 'JetBrains Mono',monospace;color:#2a4785;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">Only on BdRanks</div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="font:700 22px 'Bricolage Grotesque',sans-serif;margin:0">How it holds up</h2><a href="#" style="font-size:14px;font-weight:600">All</a></div>
+      </div>
+      <div class="ns" style="display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 4px">
+        <sc-for list="{{ timelines }}" as="tl" hint-placeholder-count="3">
+          <article style="flex:none;width:290px;scroll-snap-align:center;background:#fff;border:1px solid #ebe5dd;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:12px">
+            <div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span style="font:600 15px 'Bricolage Grotesque',sans-serif">{{ tl.product }}</span><span style="font-size:11px;font-weight:600;color:#2a4785;background:#e8edf6;border-radius:999px;padding:2px 8px">↻ {{ tl.updates }}</span></div>
+            <div style="display:flex;align-items:center;gap:5px">
+              <sc-for list="{{ tl.trail }}" as="st" hint-placeholder-count="3">
+                <sc-if value="{{ st.notFirst }}" hint-placeholder-val="{{ false }}"><span style="color:#c9c0b4">→</span></sc-if>
+                <span style="display:flex;flex-direction:column;align-items:center;background:#f8f5f0;border-radius:9px;padding:5px 8px;min-width:52px"><b style="font-size:15px"><span style="color:#ffa514">★</span>{{ st.r }}</b><span style="font:500 10px 'JetBrains Mono',monospace;color:#6b645c">{{ st.when }}</span></span>
+              </sc-for>
+            </div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#3d3731">“{{ tl.quote }}”</p>
+            <div style="font-size:12px;color:#6b645c;margin-top:auto">{{ tl.author }} · <b style="color:#5a534c">{{ tl.level }}</b></div>
+          </article>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- recently reviewed -->
+    <section style="padding:28px 0 0">
+      <div style="padding:0 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:baseline"><h2 style="font:700 22px 'Bricolage Grotesque',sans-serif;margin:0">Recently reviewed</h2><a href="#" style="font-size:14px;font-weight:600">All</a></div>
+      <div class="ns" style="display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 16px 4px">
+        <sc-for list="{{ products }}" as="p" hint-placeholder-count="4">
+          <a href="#" style="flex:none;width:150px;scroll-snap-align:start;background:#fff;border:1px solid #ebe5dd;border-radius:14px;overflow:hidden">
+            <span style="display:grid;place-items:center;aspect-ratio:1;background:repeating-linear-gradient(135deg,#efe9e1 0 6px,#f7f3ee 6px 12px);font:500 10px 'JetBrains Mono',monospace;color:#958c82">photo</span>
+            <span style="display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px">
+              <span style="font-weight:600;font-size:14px;line-height:1.25">{{ p.name }}</span>
+              <span style="font-size:13px"><span style="color:#ffa514">★</span> <b>{{ p.rating }}</b> <span style="color:#6b645c">({{ p.count }})</span></span>
+            </span>
+          </a>
+        </sc-for>
+      </div>
+    </section>
+
+    <!-- latest reviews -->
+    <section style="padding:28px 0 0">
+      <div style="padding:0 16px;margin-bottom:10px"><h2 style="font:700 22px 'Bricolage Grotesque',sans-serif;margin:0">Latest reviews</h2></div>
+      <div class="ns" style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 16px 12px">
+        <sc-for list="{{ tabs }}" as="tb" hint-placeholder-count="5">
+          <button onClick="{{ tb.pick }}" style="flex:none;border:1px solid {{ tb.border }};background:{{ tb.bg }};color:{{ tb.fg }};border-radius:999px;padding:7px 14px;font:500 14px 'Hind Siliguri',sans-serif;cursor:pointer">{{ tb.label }}</button>
+        </sc-for>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px;padding:0 16px">
+        <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="3">
+          <article style="background:#fff;border:1px solid #ebe5dd;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:8px">
+            <div style="display:flex;align-items:center;gap:10px">
+              <span style="width:32px;height:32px;border-radius:50%;background:{{ r.color }};color:#fff;display:grid;place-items:center;font-weight:600;font-size:13px;flex:none">{{ r.initial }}</span>
+              <div style="flex:1;min-width:0;font-size:13px;line-height:1.3"><div style="font-weight:600">{{ r.author }} <span style="font-size:11px;color:#2a4785">· {{ r.level }}</span></div><div style="color:#6b645c;font-size:12px">{{ r.ago }}</div></div>
+              <span style="font-size:14px;letter-spacing:1px"><span style="color:#ffa514">{{ r.on }}</span><span style="color:#e2dbd1">{{ r.off }}</span></span>
+            </div>
+            <div style="font:600 16px/1.3 'Bricolage Grotesque',sans-serif">{{ r.title }}</div>
+            <p style="margin:0;font-size:14px;line-height:1.5;color:#3d3731">{{ r.body }}</p>
+            <sc-if value="{{ r.hasReply }}" hint-placeholder-val="{{ false }}">
+              <div style="background:#f8f5f0;border-radius:10px;padding:9px 11px;font-size:13px;line-height:1.45;color:#3d3731"><div style="font-size:11px;font-weight:600;color:#14213d;margin-bottom:2px">✓ Official response · {{ r.replyFrom }}</div>{{ r.reply }}</div>
+            </sc-if>
+            <div style="display:flex;justify-content:space-between;padding-top:8px;border-top:1px solid #f2ede6;font-size:12px;color:#6b645c"><b style="color:#14213d">{{ r.product }}</b><span>♥ {{ r.likes }}</span></div>
+          </article>
+        </sc-for>
+        <a href="#" style="text-align:center;border:1px solid #14213d;border-radius:999px;padding:12px;font-weight:600;font-size:15px;margin-top:4px">Browse all reviews</a>
+      </div>
+    </section>
+
+    <!-- write CTA -->
+    <section style="padding:28px 16px 0">
+      <div style="background:#14213d;color:#faf8f5;border-radius:20px;padding:22px">
+        <h2 style="font:700 24px/1.15 'Bricolage Grotesque',sans-serif;margin:0 0 8px">Bought something recently?</h2>
+        <p style="margin:0 0 14px;font-size:15px;line-height:1.5;color:#c9cfdd">Your Day 1 review starts its timeline. We’ll remind you to update it later.</p>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;font-size:12px;color:#c9cfdd;margin-bottom:16px">
+          <span style="border:1px solid #33416a;border-radius:999px;padding:3px 10px">1 Rate</span><span style="border:1px solid #33416a;border-radius:999px;padding:3px 10px">2 Write</span><span style="border:1px solid #33416a;border-radius:999px;padding:3px 10px">3 Title</span><span style="border:1px solid #33416a;border-radius:999px;padding:3px 10px">4 Photos</span>
+        </div>
+        <a href="#" style="display:block;text-align:center;background:#ffa514;color:#14213d;border-radius:999px;padding:13px;font-weight:600;font-size:16px">Write a review · earn 50 pts</a>
+      </div>
+    </section>
+
+    <!-- trust -->
+    <section style="padding:28px 16px 0">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <div style="border:1px solid #ebe5dd;border-radius:14px;padding:14px"><div style="font:600 15px 'Bricolage Grotesque',sans-serif;margin-bottom:3px">Human moderation</div><div style="font-size:12.5px;color:#6b645c;line-height:1.45">Every review checked by a person.</div></div>
+        <div style="border:1px solid #ebe5dd;border-radius:14px;padding:14px"><div style="font:600 15px 'Bricolage Grotesque',sans-serif;margin-bottom:3px">Verified owners</div><div style="font-size:12.5px;color:#6b645c;line-height:1.45">Businesses vetted before replying.</div></div>
+        <div style="border:1px solid #ebe5dd;border-radius:14px;padding:14px"><div style="font:600 15px 'Bricolage Grotesque',sans-serif;margin-bottom:3px">Can’t be faked</div><div style="font-size:12.5px;color:#6b645c;line-height:1.45">Real buyers return months later.</div></div>
+        <div style="border:1px solid #ebe5dd;border-radius:14px;padding:14px"><div style="font:600 15px 'Bricolage Grotesque',sans-serif;margin-bottom:3px">Honest imports</div><div style="font-size:12.5px;color:#6b645c;line-height:1.45">Google reviews credited &amp; linked.</div></div>
+      </div>
+    </section>
+
+    <!-- rewards -->
+    <section style="padding:28px 16px 0">
+      <div style="background:#fff;border:1px solid #ebe5dd;border-radius:20px;padding:18px">
+        <div style="font:500 11px 'JetBrains Mono',monospace;color:#b86e00;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">For reviewers</div>
+        <h3 style="font:700 21px/1.2 'Bricolage Grotesque',sans-serif;margin:0 0 12px">Your reviews earn real rewards</h3>
+        <div style="background:#f8f5f0;border-radius:14px;padding:10px 12px">
+          <div style="font-size:12px;font-weight:600;color:#6b645c;margin-bottom:4px">Top reviewers this week</div>
+          <sc-for list="{{ leaders }}" as="l" hint-placeholder-count="3">
+            <div style="display:flex;align-items:center;gap:10px;padding:6px 0;font-size:14px">
+              <span style="width:16px;font-weight:700;color:{{ l.rankColor }}">{{ l.rank }}</span>
+              <span style="width:26px;height:26px;border-radius:50%;background:{{ l.color }};color:#fff;display:grid;place-items:center;font-weight:600;font-size:11px">{{ l.initial }}</span>
+              <span style="flex:1;font-weight:500">{{ l.name }}</span>
+              <span style="font:500 12px 'JetBrains Mono',monospace;color:#5a534c">{{ l.pts }}</span>
+            </div>
+          </sc-for>
+        </div>
+        <a href="#" style="display:block;text-align:center;margin-top:14px;background:#14213d;color:#fff;border-radius:999px;padding:12px;font-weight:600;font-size:15px">Join &amp; start earning</a>
+      </div>
+    </section>
+
+    <!-- business -->
+    <section style="padding:12px 16px 0">
+      <a href="#" style="display:flex;align-items:center;gap:14px;background:#eaeef6;border:1px solid #d5ddec;border-radius:20px;padding:18px">
+        <span style="flex:1"><span style="display:block;font:500 11px 'JetBrains Mono',monospace;color:#1e3263;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px">For businesses</span><span style="display:block;font:700 18px/1.2 'Bricolage Grotesque',sans-serif;margin-bottom:4px">Claim your business — free</span><span style="font-size:13px;color:#4b5263;line-height:1.4">Official replies, QR poster, website widget.</span></span>
+        <span style="width:36px;height:36px;border-radius:50%;background:#1e3263;color:#fff;display:grid;place-items:center;flex:none">→</span>
+      </a>
+    </section>
+
+    <!-- footer -->
+    <footer style="margin-top:32px;background:#14213d;color:#c9cfdd;padding:24px 16px 28px">
+      <div style="font:800 italic 22px/1 Poppins,sans-serif;letter-spacing:-.03em;margin-bottom:6px"><span style="color:#fff">Bd</span><span style="color:#ffa514">Ranks</span><span style="color:#fff;font-size:12px;font-weight:600">.com</span></div>
+      <div style="font:600 10px Poppins,sans-serif;letter-spacing:.18em;color:#fff;margin-bottom:18px">RANK. <span style="color:#ffa514">TRUST.</span> CHOOSE BETTER.</div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px 16px;font-size:14px">
+        <a href="#" style="color:#c9cfdd">Categories</a><a href="#" style="color:#c9cfdd">Leaderboard</a><a href="#" style="color:#c9cfdd">For businesses</a><a href="#" style="color:#c9cfdd">Trust &amp; moderation</a><a href="#" style="color:#c9cfdd">About</a><a href="#" style="color:#c9cfdd">Contact</a>
+      </div>
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid #2a3654;font-size:12px">© 2026 BdRanks · Made in Bangladesh</div>
+    </footer>
+  </div>
+
+  <!-- bottom nav -->
+  <nav style="position:absolute;left:0;right:0;bottom:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-top:1px solid #ebe5dd;padding:8px 8px 26px;display:flex;justify-content:space-around;align-items:flex-end">
+    <sc-for list="{{ navItems }}" as="n" hint-placeholder-count="5">
+      <sc-if value="{{ n.isWrite }}" hint-placeholder-val="{{ false }}">
+        <a href="#" style="display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:#14213d;margin-top:-22px">
+          <span style="width:54px;height:54px;border-radius:50%;background:#ffa514;color:#14213d;display:grid;place-items:center;font-size:28px;font-weight:500;box-shadow:0 8px 18px -6px rgba(242,150,0,.6);border:4px solid #fff">+</span>Review
+        </a>
+      </sc-if>
+      <sc-if value="{{ n.isTab }}" hint-placeholder-val="{{ true }}">
+        <button onClick="{{ n.pick }}" style="width:62px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:600 11px 'Hind Siliguri',sans-serif;color:{{ n.fg }};padding:4px 0;min-height:44px">
+          <span style="width:22px;height:22px;display:grid;place-items:center;font-size:18px;line-height:1">{{ n.icon }}</span>{{ n.label }}
+        </button>
+      </sc-if>
+    </sc-for>
+  </nav>
+
+  <!-- search sheet -->
+  <sc-if value="{{ searchOpen }}" hint-placeholder-val="{{ false }}">
+    <div style="position:absolute;inset:0;z-index:40;background:#faf8f5;padding-top:44px;display:flex;flex-direction:column">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid #ebe5dd">
+        <div style="flex:1;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #14213d;border-radius:12px;padding:10px 12px">
+          <span style="width:13px;height:13px;border:2.5px solid #6b645c;border-radius:50%;flex:none"></span>
+          <input ref="{{ inputRef }}" value="{{ q }}" onChange="{{ onQ }}" placeholder="{{ searchPh }}" style="flex:1;min-width:0;border:0;outline:0;background:none;font:16px 'Hind Siliguri',sans-serif;color:#14213d">
+        </div>
+        <button onClick="{{ closeSearch }}" style="border:0;background:none;font:600 15px 'Hind Siliguri',sans-serif;color:#14213d;cursor:pointer;padding:8px 0">Cancel</button>
+      </div>
+      <div style="flex:1;overflow-y:auto;padding:12px 16px">
+        <sc-if value="{{ hasQ }}" hint-placeholder-val="{{ false }}">
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#958c82;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 8px">Products</div>
+          <sc-for list="{{ suggestions }}" as="s" hint-placeholder-count="3">
+            <a href="#" style="display:flex;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid #f0ebe4">
+              <span style="width:40px;height:40px;border-radius:9px;background:repeating-linear-gradient(135deg,#efe9e1 0 5px,#f7f3ee 5px 10px);flex:none"></span>
+              <span style="flex:1;min-width:0"><span style="display:block;font-weight:600;font-size:15px">{{ s.name }}</span><span style="font-size:13px;color:#6b645c">{{ s.cat }}</span></span>
+              <span style="font-size:14px;font-weight:600"><span style="color:#ffa514">★</span> {{ s.rating }}</span>
+            </a>
+          </sc-for>
+          <sc-if value="{{ noSuggest }}" hint-placeholder-val="{{ false }}"><div style="padding:12px 0;font-size:14px;color:#6b645c">Not listed yet — <a href="#" style="color:#b86e00;font-weight:600">be the first to review it</a></div></sc-if>
+          <div style="padding:14px 0;font-size:14px;color:#5a534c">See all reviews mentioning “<b>{{ q }}</b>” →</div>
+        </sc-if>
+        <sc-if value="{{ noQ }}" hint-placeholder-val="{{ true }}">
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#958c82;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 10px">Popular right now</div>
+          <div style="display:flex;flex-wrap:wrap;gap:8px">
+            <sc-for list="{{ popular }}" as="p" hint-placeholder-count="5">
+              <button onClick="{{ p.pick }}" style="border:1px solid #e3ddd4;background:#fff;border-radius:999px;padding:8px 14px;font:500 14px 'Hind Siliguri',sans-serif;color:#3d3731;cursor:pointer">{{ p.label }}</button>
+            </sc-for>
+          </div>
+          <div style="font:500 11px 'JetBrains Mono',monospace;color:#958c82;text-transform:uppercase;letter-spacing:.06em;margin:22px 0 10px">Categories</div>
+          <sc-for list="{{ categories }}" as="c" hint-placeholder-count="4">
+            <a href="#" style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0ebe4;font-size:15px;font-weight:500">{{ c.name }}<span style="color:#958c82">›</span></a>
+          </sc-for>
+        </sc-if>
+      </div>
+    </div>
+  </sc-if>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;lang&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;en&quot;,&quot;bn&quot;],&quot;default&quot;:&quot;en&quot;,&quot;tsType&quot;:&quot;'en'|'bn'&quot;}}">
+const star = r => { const n = Math.round(r); return { on: '★'.repeat(n), off: '★'.repeat(5 - n) }; };
+const COLORS = ['#e08a00', '#1e3263', 'oklch(0.58 0.12 160)', 'oklch(0.55 0.13 310)', 'oklch(0.6 0.12 90)'];
+const ci = s => COLORS[s.charCodeAt(0) % COLORS.length];
+const PRODUCTS = [
+  { name: 'Xiaomi Redmi Note 13', cat: 'Phones', rating: 4.3, count: '1,284' },
+  { name: 'Link3 Broadband', cat: 'Internet service', rating: 3.8, count: '2,107' },
+  { name: 'Kacchi Bhai, Dhanmondi', cat: 'Restaurant', rating: 4.5, count: '3,412' },
+  { name: 'Walton Inverter AC', cat: 'Appliances', rating: 4.1, count: '642' },
+  { name: 'bKash App', cat: 'Digital · Finance', rating: 4.0, count: '5,890' },
+  { name: 'Pathao Rides', cat: 'Services · Transport', rating: 3.6, count: '2,744' },
+  { name: 'Samsung Galaxy A55', cat: 'Phones', rating: 4.4, count: '918' },
+  { name: 'Sultan’s Dine', cat: 'Restaurant', rating: 4.6, count: '4,021' }
+];
+const CATS = [
+  { name: 'Physical products', count: '48,210', thumbs: [1, 2, 3] },
+  { name: 'Digital products', count: '21,904', thumbs: [1, 2, 3] },
+  { name: 'Services', count: '33,118', thumbs: [1, 2, 3] },
+  { name: 'Food', count: '27,560', thumbs: [1, 2, 3] }
+];
+const TIMELINES = [
+  { product: 'Redmi Note 13', updates: 3, trail: [['Day 1', 5], ['6 mo', 4], ['1 yr', 4]], quote: 'Battery still lasts a full day. Charging got slower after month 8.', author: 'Tanvir H.', level: 'Gold' },
+  { product: 'Link3 Broadband', updates: 2, trail: [['Day 1', 5], ['3 mo', 3], ['6 mo', 2]], quote: 'Promo speed was excellent. After the promo, evening speed dropped to half.', author: 'Anonymous', level: 'Silver' },
+  { product: 'Sultan’s Dine', updates: 3, trail: [['Day 1', 5], ['6 mo', 5], ['1 yr', 4]], quote: 'Still the best kacchi in Dhaka. Portion got slightly smaller this year.', author: 'Nusrat J.', level: 'Platinum' },
+  { product: 'Walton Inverter AC', updates: 2, trail: [['Day 1', 4], ['1 yr', 4], ['2 yr', 5]], quote: 'Second summer, still cools fast. Electricity bill unchanged.', author: 'Rafiq A.', level: 'Bronze' }
+];
+const REVIEWS = [
+  { k: 'Physical', author: 'Sadia R.', level: 'Gold', ago: '12 min ago', r: 5, title: 'Worth every taka', body: 'Display is bright even outdoors. Will update after 3 months on battery.', product: 'Samsung Galaxy A55', likes: 24 },
+  { k: 'Food', author: 'Imran K.', level: 'Silver', ago: '35 min ago', r: 4, title: 'Great taste, slow delivery', body: 'Kacchi was perfect. Delivery took 70 minutes on a Friday evening.', product: 'Kacchi Bhai', likes: 11, reply: 'Thank you Imran! We’ve added riders for Friday evenings.', replyFrom: 'Kacchi Bhai' },
+  { k: 'Services', author: 'Anonymous', level: 'Gold', ago: '1 h ago', r: 2, title: 'Support never called back', body: 'Line went down twice this week. Ticket still open after 3 days.', product: 'Link3 Broadband', likes: 47 },
+  { k: 'Digital', author: 'Farhan M.', level: 'Bronze', ago: '2 h ago', r: 4, title: 'Fast for daily use', body: 'Send money and bill pay are quick. New home screen feels crowded.', product: 'bKash App', likes: 8 },
+  { k: 'Services', author: 'Mitu S.', level: 'Silver', ago: '3 h ago', r: 5, title: 'Honest Facebook shop', body: 'Saree matched the photos, packed nicely, delivered in 2 days.', product: 'Rongdhonu Fashion', likes: 19 }
+];
+const LEADERS = [['Nusrat J.', 1840], ['Tanvir H.', 1525], ['Sadia R.', 1210]];
+const DEMOS = [
+  { product: 'Xiaomi Redmi Note 13', short: 'Redmi Note 13', author: 'Tanvir H.', level: 'Gold', updates: 3, steps: [
+    { short: 'Day 1', r: 5, text: 'Smooth display, battery easily lasts a day and a half.' },
+    { short: '6 mo', r: 4, text: 'Still fast. Battery now lasts about a day.' },
+    { short: '1 yr', r: 4, text: 'Charging slower after month 8. Would still buy it.' }] },
+  { product: 'Link3 Broadband', short: 'Link3', author: 'Anonymous', level: 'Silver', updates: 2, steps: [
+    { short: 'Day 1', r: 5, text: 'Installed same day, 40 Mbps as promised.' },
+    { short: '3 mo', r: 3, text: 'Promo ended — evening speed drops a lot.' },
+    { short: '6 mo', r: 2, text: 'Frequent outages, support slow to respond.' }] },
+  { product: 'Sultan’s Dine, Gulshan', short: 'Sultan’s Dine', author: 'Nusrat J.', level: 'Platinum', updates: 3, steps: [
+    { short: 'Day 1', r: 5, text: 'Best kacchi I’ve had. Tender mutton, perfect aloo.' },
+    { short: '6 mo', r: 5, text: 'Ordered 10+ times — quality never slipped.' },
+    { short: '1 yr', r: 4, text: 'Still great, but portion smaller and price up.' }] }
+];
+const DEMO_OLD = [
+  { short: 'Day 1', r: 5, text: 'Smooth display, battery easily lasts a day and a half.' },
+  { short: '6 mo', r: 4, text: 'Still fast. Battery now lasts about a day.' },
+  { short: '1 yr', r: 4, text: 'Charging slower after month 8. Would still buy it.' }
+];
+const NAV = [['home', 'Home', '⌂'], ['search', 'Search', '⌕'], ['write'], ['rewards', 'Rewards', '☆'], ['me', 'Account', '◯']];
+
+class Component extends DCLogic {
+  state = { q: '', searchOpen: false, lang: null, tab: 'All', demo: 0, card: 0, paused: false, scrolled: false, nav: 'home' };
+  componentDidMount() {
+    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) this.setState({ demo: 2, paused: true });
+    else this.timer = setInterval(() => { if (!this.state.paused) this.setState(s => s.demo < 2 ? { demo: s.demo + 1 } : { demo: 0, card: (s.card + 1) % DEMOS.length }); }, 2800);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  scrollRef = React.createRef();
+  inputRef = React.createRef();
+  open() { this.setState({ searchOpen: true, nav: 'search' }, () => setTimeout(() => this.inputRef.current && this.inputRef.current.focus(), 30)); }
+  renderVals() {
+    const { q, searchOpen, tab, demo, scrolled, nav } = this.state;
+    const lang = this.state.lang ?? this.props.lang ?? 'en';
+    const ql = q.trim().toLowerCase();
+    const suggestions = ql ? PRODUCTS.filter(p => (p.name + ' ' + p.cat).toLowerCase().includes(ql)).slice(0, 5) : [];
+    return {
+      scrollRef: this.scrollRef, inputRef: this.inputRef,
+      onScroll: e => { const s = e.currentTarget.scrollTop > 300; if (s !== this.state.scrolled) this.setState({ scrolled: s }); },
+      showMiniSearch: scrolled, showWordmark: !scrolled, barLine: scrolled ? '#ebe5dd' : 'transparent',
+      isEn: lang === 'en', isBn: lang === 'bn',
+      setEn: () => this.setState({ lang: 'en' }), setBn: () => this.setState({ lang: 'bn' }),
+      enBg: lang === 'en' ? '#fff' : 'transparent', bnBg: lang === 'bn' ? '#fff' : 'transparent',
+      searchPh: lang === 'bn' ? 'পণ্য, দোকান বা সার্ভিস খুঁজুন…' : 'Search a phone, ISP, restaurant…',
+      openSearch: () => this.open(), closeSearch: () => this.setState({ searchOpen: false, q: '', nav: 'home' }),
+      searchOpen, q, onQ: e => this.setState({ q: e.target.value }),
+      hasQ: !!ql, noQ: !ql, suggestions, noSuggest: !!ql && !suggestions.length,
+      popular: ['Redmi Note 13', 'Link3', 'Kacchi', 'bKash', 'Walton AC'].map(l => ({ label: l, pick: () => { this.setState({ q: l }); this.open(); } })),
+      demoCards: DEMOS.map((c, k) => {
+        const pos = (k - this.state.card + DEMOS.length) % DEMOS.length, front = pos === 0, cur = front ? demo : 2;
+        return { ...c, text: c.steps[cur].text,
+          transform: ['none', 'translate(8px,-8px) rotate(2deg) scale(.97)', 'translate(15px,-15px) rotate(4deg) scale(.94)'][pos],
+          opacity: [1, .85, .6][pos], z: 3 - pos, pe: front ? 'auto' : 'none',
+          steps: c.steps.map((d, i) => ({ ...d, bg: i === cur ? '#fff8ea' : '#fff', border: i === cur ? '#ffa514' : '#ebe5dd', op: i <= cur ? 1 : .4, showBar: front && i === cur && !this.state.paused, pick: () => this.setState({ demo: i, paused: true }) })) };
+      }),
+      demoTabs: DEMOS.map((c, i) => ({ label: c.short, bg: i === this.state.card ? '#14213d' : '#fff', fg: i === this.state.card ? '#fff' : '#3d3731', border: i === this.state.card ? '#14213d' : '#e3ddd4', pick: () => this.setState({ card: i, demo: 0, paused: true }) })),
+      demoCount: (this.state.card + 1) + ' / ' + DEMOS.length,
+      pauseDemo: () => this.setState({ paused: true }),
+      categories: CATS,
+      timelines: TIMELINES.map(t => ({ ...t, trail: t.trail.map(([when, r], i) => ({ when, r, notFirst: i > 0 })) })),
+      products: PRODUCTS,
+      tabs: ['All', 'Physical', 'Digital', 'Services', 'Food'].map(l => ({ label: l, bg: l === tab ? '#14213d' : '#fff', fg: l === tab ? '#fff' : '#3d3731', border: l === tab ? '#14213d' : '#e3ddd4', pick: () => this.setState({ tab: l }) })),
+      reviews: REVIEWS.filter(r => tab === 'All' || r.k === tab).slice(0, 3).map(r => ({ ...r, ...star(r.r), initial: r.author[0], color: r.author === 'Anonymous' ? '#958c82' : ci(r.author), hasReply: !!r.reply })),
+      leaders: LEADERS.map(([name, pts], i) => ({ name, pts: pts.toLocaleString() + ' pts', rank: i + 1, initial: name[0], color: ci(name), rankColor: ['oklch(0.62 0.17 70)', '#8f969e', 'oklch(0.55 0.1 50)'][i] })),
+      navItems: NAV.map(([k, label, icon]) => ({ isWrite: k === 'write', isTab: k !== 'write', label, icon, fg: nav === k ? '#14213d' : '#958c82', pick: () => k === 'search' ? this.open() : this.setState({ nav: k, searchOpen: false }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>
